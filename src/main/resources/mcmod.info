@@ -1,0 +1,15 @@
+[
+  {
+    "modid": "silverore",
+    "name": "Silver Ore",
+    "description": "Adds silver ore generation with Forge Ore Dictionary compatibility.",
+    "version": "1.0.0",
+    "mcversion": "1.12.2",
+    "url": "https://github.com/h00042842-rgb/SilverOre-Forge-1.12.2",
+    "authorList": ["Mr.Brein"],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": ["after:ic2"]
+  }
+]
