@@ -17,7 +17,7 @@ Standalone Minecraft Forge 1.12.2 mod that adds naturally generated silver ore.
 
 The ore is exposed as `oreSilver`. IndustrialCraft 2 and other mods that consume the standard Forge Ore Dictionary entry can recognize it as silver ore. The mod deliberately reuses another mod's `ingotSilver` output instead of introducing a competing ingot item.
 
-Actual machine recipes are owned by the installed processing mods. Compatibility with a particular addon that uses private item IDs or a custom material registry may require a dedicated integration.
+Actual machine recipes are owned by the installed processing mods. The mod registers the ore early in the item registry phase so IC2 can see the `oreSilver` entry while initializing its ore-processing recipes. Compatibility with an addon that uses private item IDs or a custom material registry may require a dedicated integration.
 
 ## Configuration
 
@@ -33,7 +33,7 @@ Defaults mirror the requested IC2 lead-ore generation range and frequency, with 
 
 ## Build
 
-Requires Java 8. The project uses ForgeGradle 2.3 and Minecraft Forge 1.12.2-14.23.5.2860.
+Requires Java 8. The project uses ForgeGradle 3.x, Gradle 5.6.4, and Minecraft Forge 1.12.2-14.23.5.2860.
 
 ```bash
 gradle --no-daemon clean build
@@ -45,4 +45,4 @@ GitHub Actions builds the JAR on pushes to `main`, pull requests, and manual wor
 
 ## Current validation status
 
-The repository's CI build is the first compile-time check. In-game testing with IC2 2.8.222-ex112 and the user's addon set is still required to verify the exact machine recipes and tool behavior.
+The project is being validated through GitHub Actions. In-game testing with IC2 2.8.222-ex112 and the user's addon set is still required to verify the exact machine recipes and tool behavior.
