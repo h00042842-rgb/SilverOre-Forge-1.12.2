@@ -8,7 +8,7 @@ Standalone Minecraft Forge 1.12.2 mod that adds naturally generated silver ore.
 - Registers the block item in Forge Ore Dictionary as `oreSilver`.
 - Generates 8 attempts per chunk in the Overworld, uniformly between Y=0 and Y=63.
 - Each attempt creates a vein with a randomly selected target size of 1–4 blocks.
-- Requires a pickaxe-level tool with harvest level 2 (iron tier).
+- Vanilla tools require an iron-tier pickaxe or better. Modded items that explicitly declare a Forge tool class are accepted, including tools that use their own class names.
 - Does not add duplicate silver ingots, dusts, or crushed materials.
 - When an `ingotSilver` Ore Dictionary entry is available, adds furnace smelting of the ore to that registered silver ingot. If IC2 is installed, an IC2 ingot is preferred.
 - The optional IC2 dependency is ordering-only; the mod can load without IC2.
@@ -17,7 +17,7 @@ Standalone Minecraft Forge 1.12.2 mod that adds naturally generated silver ore.
 
 The ore is exposed as `oreSilver`. IndustrialCraft 2 and other mods that consume the standard Forge Ore Dictionary entry can recognize it as silver ore. The mod deliberately reuses another mod's `ingotSilver` output instead of introducing a competing ingot item.
 
-Actual machine recipes are owned by the installed processing mods. The mod registers the ore early in the item registry phase so IC2 can see the `oreSilver` entry while initializing its ore-processing recipes. Compatibility with an addon that uses private item IDs or a custom material registry may require a dedicated integration.
+Actual machine recipes are owned by the installed processing mods. The mod registers the ore before IC2 initializes so IC2 can see the `oreSilver` entry while initializing its ore-processing recipes. Compatibility with an addon that uses private item IDs or a custom material registry may require a dedicated integration.
 
 ## Configuration
 
@@ -45,4 +45,4 @@ GitHub Actions builds the JAR on pushes to `main`, pull requests, and manual wor
 
 ## Current validation status
 
-The project is being validated through GitHub Actions. In-game testing with IC2 2.8.222-ex112 and the user's addon set is still required to verify the exact machine recipes and tool behavior.
+Compile-time validation runs through GitHub Actions. In-game testing with IC2 2.8.222-ex112 and the user's addon set is still required to verify the exact machine recipes and mod-specific tool behavior.
