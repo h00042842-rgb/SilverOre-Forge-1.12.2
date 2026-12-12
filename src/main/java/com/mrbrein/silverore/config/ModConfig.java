@@ -9,10 +9,10 @@ public final class ModConfig {
     private static Configuration configuration;
 
     public static boolean overworldOnly = true;
-    public static int veinsPerChunk = 12;
+    public static int veinsPerChunk = 10;
     public static int minHeight = 0;
     public static int maxHeightExclusive = 64;
-    public static int minVeinSize = 1;
+    public static int minVeinSize = 4;
     public static int maxVeinSize = 4;
 
     private ModConfig() {
@@ -40,18 +40,11 @@ public final class ModConfig {
         Property veins = configuration.get(
                 "veinsPerChunk",
                 "worldgen",
-                12,
+                10,
                 "Number of silver-ore generation attempts per chunk."
         );
         veins.setMinValue(0);
         veins.setMaxValue(64);
-
-        // Upgrade the previous default for existing installations.
-        // Preserve any other custom value selected by the user.
-        if (veins.getInt() == 8) {
-            veins.set(12);
-        }
-        veinsPerChunk = veins.getInt();
 
         Property minY = configuration.get(
                 "minHeight",
@@ -76,12 +69,11 @@ public final class ModConfig {
         Property minSize = configuration.get(
                 "minVeinSize",
                 "worldgen",
-                1,
+                4,
                 "Minimum target number of ore blocks in a vein."
         );
         minSize.setMinValue(1);
         minSize.setMaxValue(16);
-        minVeinSize = minSize.getInt();
 
         Property maxSize = configuration.get(
                 "maxVeinSize",
@@ -91,6 +83,18 @@ public final class ModConfig {
         );
         maxSize.setMinValue(1);
         maxSize.setMaxValue(16);
+
+        // Upgrade only the previous built-in defaults. Custom generation settings
+        // are preserved.
+        if ((veins.getInt() == 8 || veins.getInt() == 12)
+                && minSize.getInt() == 1
+                && maxSize.getInt() == 4) {
+            veins.set(10);
+            minSize.set(4);
+        }
+
+        veinsPerChunk = veins.getInt();
+        minVeinSize = minSize.getInt();
         maxVeinSize = maxSize.getInt();
 
         if (maxHeightExclusive <= minHeight) {
@@ -104,7 +108,7 @@ public final class ModConfig {
 
         configuration.setCategoryComment(
                 "worldgen",
-                "Silver ore generation settings. Defaults match the requested IC2 lead-ore range and frequency."
+                "Silver ore generation settings. Defaults are based on IC2 lead ore, with a modest frequency increase."
         );
 
         if (configuration.hasChanged()) {
