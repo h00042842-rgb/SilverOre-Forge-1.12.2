@@ -6,8 +6,9 @@ Standalone Minecraft Forge 1.12.2 mod that adds naturally generated silver ore.
 
 - Registers the block as `silverore:silver_ore`.
 - Registers the block item in Forge Ore Dictionary as `oreSilver`.
-- Generates 12 attempts per chunk in the Overworld, uniformly between Y=0 and Y=63.
-- Each attempt creates a vein with a randomly selected target size of 1–4 blocks.
+- Generates 10 attempts per chunk in the Overworld, uniformly between Y=0 and Y=63.
+- Each attempt creates a vein with a target size of 4 blocks.
+- Uses IC2 lead ore generation as the baseline (8 attempts per chunk, 4 blocks per vein, Y=0–63) with a modest 25% increase in expected ore blocks.
 - Vanilla tools require an iron-tier pickaxe or better. Modded items that explicitly declare a Forge tool class are accepted, including tools that use their own class names.
 - Does not add duplicate silver ingots, dusts, or crushed materials.
 - When an `ingotSilver` Ore Dictionary entry is available, adds furnace smelting of the ore to that registered silver ingot. If IC2 is installed, an IC2 ingot is preferred.
@@ -24,12 +25,12 @@ Actual machine recipes are owned by the installed processing mods. The mod regis
 After the first launch, edit `config/silverore.cfg`:
 
 - `overworldOnly`: generate only in the Overworld (default: true).
-- `veinsPerChunk`: generation attempts per chunk (default: 12). Existing installations using the previous default of 8 are automatically updated to 12.
+- `veinsPerChunk`: generation attempts per chunk (default: 10).
 - `minHeight`: inclusive minimum Y (default: 0).
 - `maxHeightExclusive`: exclusive maximum Y (default: 64).
-- `minVeinSize` / `maxVeinSize`: target vein size range (defaults: 1 and 4).
+- `minVeinSize` / `maxVeinSize`: target vein size range (defaults: 4 and 4; fixed four-block veins).
 
-Generation height and vein size remain unchanged.
+Generation is evenly distributed across Y=0–63. Legacy built-in defaults are migrated to the new values; custom generation settings are preserved.
 
 ## Build
 
