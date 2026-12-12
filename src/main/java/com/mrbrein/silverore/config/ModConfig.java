@@ -9,7 +9,7 @@ public final class ModConfig {
     private static Configuration configuration;
 
     public static boolean overworldOnly = true;
-    public static int veinsPerChunk = 8;
+    public static int veinsPerChunk = 12;
     public static int minHeight = 0;
     public static int maxHeightExclusive = 64;
     public static int minVeinSize = 1;
@@ -40,11 +40,17 @@ public final class ModConfig {
         Property veins = configuration.get(
                 "veinsPerChunk",
                 "worldgen",
-                8,
+                12,
                 "Number of silver-ore generation attempts per chunk."
         );
         veins.setMinValue(0);
         veins.setMaxValue(64);
+
+        // Upgrade the previous default for existing installations.
+        // Preserve any other custom value selected by the user.
+        if (veins.getInt() == 8) {
+            veins.set(12);
+        }
         veinsPerChunk = veins.getInt();
 
         Property minY = configuration.get(
