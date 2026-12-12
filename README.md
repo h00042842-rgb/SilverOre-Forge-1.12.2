@@ -6,7 +6,7 @@ Standalone Minecraft Forge 1.12.2 mod that adds naturally generated silver ore.
 
 - Registers the block as `silverore:silver_ore`.
 - Registers the block item in Forge Ore Dictionary as `oreSilver`.
-- Generates 8 attempts per chunk in the Overworld, uniformly between Y=0 and Y=63.
+- Generates 12 attempts per chunk in the Overworld, uniformly between Y=0 and Y=63.
 - Each attempt creates a vein with a randomly selected target size of 1–4 blocks.
 - Vanilla tools require an iron-tier pickaxe or better. Modded items that explicitly declare a Forge tool class are accepted, including tools that use their own class names.
 - Does not add duplicate silver ingots, dusts, or crushed materials.
@@ -24,12 +24,12 @@ Actual machine recipes are owned by the installed processing mods. The mod regis
 After the first launch, edit `config/silverore.cfg`:
 
 - `overworldOnly`: generate only in the Overworld (default: true).
-- `veinsPerChunk`: generation attempts per chunk (default: 8).
+- `veinsPerChunk`: generation attempts per chunk (default: 12). Existing installations using the previous default of 8 are automatically updated to 12.
 - `minHeight`: inclusive minimum Y (default: 0).
 - `maxHeightExclusive`: exclusive maximum Y (default: 64).
 - `minVeinSize` / `maxVeinSize`: target vein size range (defaults: 1 and 4).
 
-Defaults mirror the requested IC2 lead-ore generation range and frequency, with the requested 1–4 vein size.
+Generation height and vein size remain unchanged.
 
 ## Build
 
